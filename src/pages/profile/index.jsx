@@ -17,7 +17,6 @@ const sections = [
       { name: "bin", label: "common.bin", numeric: true },
       { name: "company_account", label: "profile.iban" },
       { name: "company_bik", label: "profile.bik" },
-      { name: "bank_name", label: "profile.bankName" },
       { name: "company_address", label: "profile.companyAddress", autoComplete: "street-address" },
     ],
   },
