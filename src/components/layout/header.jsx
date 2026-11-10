@@ -166,8 +166,8 @@ export function Header() {
     setLogoutError("");
 
     try {
-      await logout();
-      window.location.replace("/login");
+      const data = await logout();
+      window.location.replace(data?.redirect_url || "/login");
     } catch (error) {
       setLogoutError(
         error.message || "errors.logout",

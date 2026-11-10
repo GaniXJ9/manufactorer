@@ -14,8 +14,11 @@ export async function logout() {
     },
   );
 
+  const data = await response.json().catch(() => null);
+
   if (!response.ok) {
-    const data = await response.json().catch(() => null);
     throw new Error(data?.message || "errors.logout");
   }
+
+  return data;
 }
