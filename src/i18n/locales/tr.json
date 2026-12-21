@@ -126,6 +126,12 @@
     "subtitle": "Sisteme genel bakış"
   },
   "profile": {
+    "deleteSection": "Hesap silme",
+    "deleteAccount": "Hesabı sil",
+    "deleteHelp": "Aktif bir taşıma veya aktif faktoring varsa hesap silinemez. Silinen bir hesabı geri yüklemek için yöneticiyle iletişime geçin.",
+    "deleteConfirm": "Hesabınızı silmek istediğinizden emin misiniz? Geri yüklemek için yöneticiyle iletişime geçmeniz gerekecek.",
+    "deleting": "Siliniyor…",
+    "deleteError": "Hesap silinemedi. Lütfen tekrar deneyin.",
     "photo": "Profil fotoğrafı",
     "photoFormatError": "PNG veya JPEG biçiminde bir resim seçin.",
     "photoOpenError": "Resim açılamadı. Başka bir dosya seçin.",
@@ -136,7 +142,9 @@
     "uploadPhoto": "Fotoğraf yükle",
     "deletePhoto": "Fotoğrafı sil",
     "checkingPhoto": "Profil fotoğrafı kontrol ediliyor",
-    "companySection": "Şirket ve banka bilgileri",
+    "companySection": "Şirket",
+    "bankSection": "Banka bilgileri",
+    "companyBin": "Şirket BIN numarası",
     "companyName": "Şirket adı",
     "iban": "Banka hesabı (IBAN)",
     "bik": "Banka kimlik kodu",

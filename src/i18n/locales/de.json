@@ -126,6 +126,12 @@
     "subtitle": "Systemübersicht"
   },
   "profile": {
+    "deleteSection": "Konto löschen",
+    "deleteAccount": "Konto löschen",
+    "deleteHelp": "Ein Konto mit einem aktiven Transport oder aktivem Factoring kann nicht gelöscht werden. Wenden Sie sich an den Administrator, um ein gelöschtes Konto wiederherzustellen.",
+    "deleteConfirm": "Möchten Sie Ihr Konto wirklich löschen? Zur Wiederherstellung müssen Sie sich an den Administrator wenden.",
+    "deleting": "Wird gelöscht…",
+    "deleteError": "Das Konto konnte nicht gelöscht werden. Bitte versuchen Sie es erneut.",
     "photo": "Profilfoto",
     "photoFormatError": "Wählen Sie ein PNG- oder JPEG-Bild aus.",
     "photoOpenError": "Das Bild konnte nicht geöffnet werden. Wählen Sie eine andere Datei.",
@@ -136,7 +142,9 @@
     "uploadPhoto": "Foto hochladen",
     "deletePhoto": "Foto löschen",
     "checkingPhoto": "Profilfoto wird geprüft",
-    "companySection": "Unternehmensdaten und Bankverbindung",
+    "companySection": "Unternehmen",
+    "bankSection": "Bankverbindung",
+    "companyBin": "Unternehmens-BIN",
     "companyName": "Firmenname",
     "iban": "Bankkonto (IBAN)",
     "bik": "Bankleitzahl",

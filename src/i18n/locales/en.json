@@ -126,6 +126,12 @@
     "subtitle": "System overview"
   },
   "profile": {
+    "deleteSection": "Account deletion",
+    "deleteAccount": "Delete account",
+    "deleteHelp": "You cannot delete an account with an active shipment or active factoring. Contact an administrator to restore a deleted account.",
+    "deleteConfirm": "Are you sure you want to delete your account? You will need to contact an administrator to restore it.",
+    "deleting": "Deleting…",
+    "deleteError": "Unable to delete the account. Please try again.",
     "photo": "Profile photo",
     "photoFormatError": "Select a PNG or JPEG image.",
     "photoOpenError": "Unable to open the image. Select another file.",
@@ -136,7 +142,9 @@
     "uploadPhoto": "Upload photo",
     "deletePhoto": "Delete photo",
     "checkingPhoto": "Checking profile photo",
-    "companySection": "Company and bank details",
+    "companySection": "Company",
+    "bankSection": "Bank details",
+    "companyBin": "Company BIN",
     "companyName": "Company name",
     "iban": "Bank account (IBAN)",
     "bik": "Bank identifier code",

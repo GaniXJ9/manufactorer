@@ -126,6 +126,12 @@
     "subtitle": "系统概览"
   },
   "profile": {
+    "deleteSection": "删除账户",
+    "deleteAccount": "删除账户",
+    "deleteHelp": "存在进行中的运输或保理业务时，无法删除账户。如需恢复已删除的账户，请联系管理员。",
+    "deleteConfirm": "确定要删除您的账户吗？如需恢复账户，您需要联系管理员。",
+    "deleting": "正在删除…",
+    "deleteError": "无法删除账户，请重试。",
     "photo": "个人头像",
     "photoFormatError": "请选择 PNG 或 JPEG 图片。",
     "photoOpenError": "无法打开图片。请选择其他文件。",
@@ -136,7 +142,9 @@
     "uploadPhoto": "上传照片",
     "deletePhoto": "删除照片",
     "checkingPhoto": "正在检查个人头像",
-    "companySection": "公司和银行信息",
+    "companySection": "公司",
+    "bankSection": "银行信息",
+    "companyBin": "公司 BIN",
     "companyName": "公司名称",
     "iban": "银行账户 (IBAN)",
     "bik": "银行识别代码",

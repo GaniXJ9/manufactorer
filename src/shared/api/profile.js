@@ -31,3 +31,6 @@ export const uploadAvatar = (file, signal) => {
 
 export const deleteAvatar = (signal) =>
   api.delete("manufacturer/profile/v1/avatar", { signal });
+
+export const deleteAccount = (signal) =>
+  api.post("manufacturer/profile/v1/delete", null, { signal });

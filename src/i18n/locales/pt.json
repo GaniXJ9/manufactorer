@@ -126,6 +126,12 @@
     "subtitle": "Visão geral do sistema"
   },
   "profile": {
+    "deleteSection": "Eliminação da conta",
+    "deleteAccount": "Eliminar conta",
+    "deleteHelp": "Não é possível eliminar uma conta com um transporte ou factoring ativo. Para restaurar uma conta eliminada, contacte o administrador.",
+    "deleteConfirm": "Tem a certeza de que pretende eliminar a sua conta? Para a restaurar, terá de contactar o administrador.",
+    "deleting": "A eliminar…",
+    "deleteError": "Não foi possível eliminar a conta. Tente novamente.",
     "photo": "Fotografia de perfil",
     "photoFormatError": "Selecione uma imagem PNG ou JPEG.",
     "photoOpenError": "Não foi possível abrir a imagem. Selecione outro ficheiro.",
@@ -136,7 +142,9 @@
     "uploadPhoto": "Carregar fotografia",
     "deletePhoto": "Eliminar fotografia",
     "checkingPhoto": "A verificar fotografia de perfil",
-    "companySection": "Dados da empresa e bancários",
+    "companySection": "Empresa",
+    "bankSection": "Dados bancários",
+    "companyBin": "BIN da empresa",
     "companyName": "Nome da empresa",
     "iban": "Conta bancária (IBAN)",
     "bik": "Código de identificação bancária",

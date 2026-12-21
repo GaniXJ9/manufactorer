@@ -126,6 +126,12 @@
     "subtitle": "Resumen del sistema"
   },
   "profile": {
+    "deleteSection": "Eliminación de la cuenta",
+    "deleteAccount": "Eliminar cuenta",
+    "deleteHelp": "No se puede eliminar una cuenta con un transporte o un factoring activo. Para restaurar una cuenta eliminada, contacte con el administrador.",
+    "deleteConfirm": "¿Seguro que desea eliminar su cuenta? Para restaurarla deberá contactar con el administrador.",
+    "deleting": "Eliminando…",
+    "deleteError": "No se pudo eliminar la cuenta. Inténtelo de nuevo.",
     "photo": "Foto de perfil",
     "photoFormatError": "Seleccione una imagen PNG o JPEG.",
     "photoOpenError": "No se pudo abrir la imagen. Seleccione otro archivo.",
@@ -136,7 +142,9 @@
     "uploadPhoto": "Subir foto",
     "deletePhoto": "Eliminar foto",
     "checkingPhoto": "Comprobando foto de perfil",
-    "companySection": "Datos de la empresa y bancarios",
+    "companySection": "Empresa",
+    "bankSection": "Datos bancarios",
+    "companyBin": "BIN de la empresa",
     "companyName": "Nombre de la empresa",
     "iban": "Cuenta bancaria (IBAN)",
     "bik": "Código de identificación bancaria",

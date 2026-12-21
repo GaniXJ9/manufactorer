@@ -1,6 +1,14 @@
 import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
-import { Alert, Avatar, Box, Button, CircularProgress, Stack, Typography } from "@mui/material";
+import {
+  Alert,
+  Avatar,
+  Box,
+  Button,
+  CircularProgress,
+  Stack,
+  Typography,
+} from "@mui/material";
 import PersonIcon from "@mui/icons-material/Person";
 
 async function validatePhoto(file) {
@@ -16,7 +24,12 @@ async function validatePhoto(file) {
   }
 
   try {
-    if (bitmap.width < 400 || bitmap.width > 600 || bitmap.height < 400 || bitmap.height > 600) {
+    if (
+      bitmap.width < 400 ||
+      bitmap.width > 600 ||
+      bitmap.height < 400 ||
+      bitmap.height > 600
+    ) {
       throw new Error("profile.photoSizeError");
     }
   } finally {
@@ -47,7 +60,9 @@ const ProfileAvatar = ({ avatar, onChange, disabled, onBusyChange }) => {
       onChange(file);
     } catch (error) {
       if (controller.signal.aborted) return;
-      setError(error.response?.data?.message || error.message || "profile.photoError");
+      setError(
+        error.response?.data?.message || error.message || "profile.photoError",
+      );
     } finally {
       requestController.current = null;
       if (!controller.signal.aborted) {
@@ -58,15 +73,37 @@ const ProfileAvatar = ({ avatar, onChange, disabled, onBusyChange }) => {
   };
 
   return (
-    <Stack spacing={2} sx={{ mb: 4 }}>
-      <Stack direction={{ xs: "column", sm: "row" }} spacing={4} alignItems={{ xs: "flex-start", sm: "center" }}>
-        <Avatar src={avatar || undefined} alt={t("profile.photo")} sx={{ width: 116, height: 116, bgcolor: "primary.main" }}>
-          <PersonIcon sx={{ fontSize: 100 }} />
+    <Stack spacing={2} sx={{ mb: 3 }}>
+      <Stack
+        direction={{ xs: "column", sm: "row" }}
+        spacing={3}
+        alignItems={{ xs: "flex-start", sm: "center" }}
+      >
+        <Avatar
+          src={avatar || undefined}
+          alt={t("profile.photo")}
+          sx={{
+            width: 100,
+            height: 100,
+            bgcolor: "primary.main",
+            flexShrink: 0,
+          }}
+        >
+          <PersonIcon sx={{ fontSize: 80 }} />
         </Avatar>
-        <Stack spacing={1.5}>
-          <Typography sx={{ fontSize: 18 }}>{t("profile.photo")}</Typography>
-          <Typography id="profile-photo-help">{t("profile.photoHelp")}</Typography>
-          <Box sx={{ display: "flex", gap: 1.5, flexWrap: "wrap", alignItems: "center" }}>
+        <Stack spacing={1} sx={{ minWidth: 0 }}>
+          <Typography>{t("profile.photo")}</Typography>
+          <Typography id="profile-photo-help">
+            {t("profile.photoHelp")}
+          </Typography>
+          <Box
+            sx={{
+              display: "flex",
+              gap: 1,
+              flexWrap: "wrap",
+              alignItems: "center",
+            }}
+          >
             <input
               ref={fileInput}
               type="file"
@@ -84,14 +121,37 @@ const ProfileAvatar = ({ avatar, onChange, disabled, onBusyChange }) => {
               disabled={disabled || busy}
               aria-describedby="profile-photo-help"
               onClick={() => fileInput.current?.click()}
-              sx={{ borderRadius: 1, textTransform: "uppercase", px: 2.5, py: 1 }}
+              sx={{
+                borderRadius: 1,
+                textTransform: "uppercase",
+                px: 2,
+                py: 0.75,
+              }}
             >
-              {avatar ? t("profile.changePhoto") : t("profile.uploadPhoto")}
+              {t("profile.uploadPhoto")}
             </Button>
             {avatar && (
-              <Button color="error" disabled={disabled || busy} onClick={() => changeAvatar(null)}>{t("profile.deletePhoto")}</Button>
+              <Button
+                variant="outlined"
+                color="error"
+                disabled={disabled || busy}
+                onClick={() => changeAvatar(null)}
+                sx={{
+                  borderRadius: 1,
+                  textTransform: "uppercase",
+                  px: 2,
+                  py: 0.75,
+                }}
+              >
+                {t("profile.deletePhoto")}
+              </Button>
             )}
-            {busy && <CircularProgress size={24} aria-label={t("profile.checkingPhoto")} />}
+            {busy && (
+              <CircularProgress
+                size={24}
+                aria-label={t("profile.checkingPhoto")}
+              />
+            )}
           </Box>
         </Stack>
       </Stack>

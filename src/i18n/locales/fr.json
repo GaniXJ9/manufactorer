@@ -126,6 +126,12 @@
     "subtitle": "Vue d’ensemble du système"
   },
   "profile": {
+    "deleteSection": "Suppression du compte",
+    "deleteAccount": "Supprimer le compte",
+    "deleteHelp": "Un compte ne peut pas être supprimé si un transport ou un affacturage est en cours. Pour restaurer un compte supprimé, contactez l’administrateur.",
+    "deleteConfirm": "Voulez-vous vraiment supprimer votre compte ? Pour le restaurer, vous devrez contacter l’administrateur.",
+    "deleting": "Suppression…",
+    "deleteError": "Impossible de supprimer le compte. Veuillez réessayer.",
     "photo": "Photo de profil",
     "photoFormatError": "Sélectionnez une image PNG ou JPEG.",
     "photoOpenError": "Impossible d’ouvrir l’image. Sélectionnez un autre fichier.",
@@ -136,7 +142,9 @@
     "uploadPhoto": "Importer une photo",
     "deletePhoto": "Supprimer la photo",
     "checkingPhoto": "Vérification de la photo de profil",
-    "companySection": "Informations sur l’entreprise et coordonnées bancaires",
+    "companySection": "Entreprise",
+    "bankSection": "Coordonnées bancaires",
+    "companyBin": "BIN de l’entreprise",
     "companyName": "Nom de l’entreprise",
     "iban": "Compte bancaire (IBAN)",
     "bik": "Code d’identification bancaire",

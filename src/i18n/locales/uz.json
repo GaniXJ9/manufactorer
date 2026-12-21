@@ -126,6 +126,12 @@
     "subtitle": "Tizimga umumiy nazar"
   },
   "profile": {
+    "deleteSection": "Hisobni o‘chirish",
+    "deleteAccount": "Hisobni o‘chirish",
+    "deleteHelp": "Faol tashuv yoki faol faktoring mavjud bo‘lsa, hisobni o‘chirib bo‘lmaydi. O‘chirilgan hisobni tiklash uchun administratorga murojaat qiling.",
+    "deleteConfirm": "Hisobingizni o‘chirishni xohlaysizmi? Uni tiklash uchun administratorga murojaat qilishingiz kerak bo‘ladi.",
+    "deleting": "O‘chirilmoqda…",
+    "deleteError": "Hisobni o‘chirib bo‘lmadi. Qayta urinib ko‘ring.",
     "photo": "Profil rasmi",
     "photoFormatError": "PNG yoki JPEG formatidagi rasmni tanlang.",
     "photoOpenError": "Rasmni ochib bo‘lmadi. Boshqa faylni tanlang.",
@@ -136,7 +142,9 @@
     "uploadPhoto": "Rasm yuklash",
     "deletePhoto": "Rasmni o‘chirish",
     "checkingPhoto": "Profil rasmi tekshirilmoqda",
-    "companySection": "Kompaniya va bank rekvizitlari",
+    "companySection": "Kompaniya",
+    "bankSection": "Bank rekvizitlari",
+    "companyBin": "Kompaniya BIN raqami",
     "companyName": "Kompaniya nomi",
     "iban": "Bank hisobi (IBAN)",
     "bik": "Bank identifikatsiya kodi",

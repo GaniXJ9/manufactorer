@@ -361,6 +361,16 @@ export function Header() {
         anchorEl={profileAnchorEl}
         open={isProfileMenuOpen}
         onClose={handleCloseProfileMenu}
+        anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+        transformOrigin={{ vertical: "top", horizontal: "right" }}
+        slotProps={{
+          paper: {
+            sx: {
+              width: profileAnchorEl?.getBoundingClientRect().width,
+              minWidth: 160,
+            },
+          },
+        }}
       >
         <MenuItem onClick={() => handleNavigate("/profile")}>{t("nav.profile")}</MenuItem>
 
