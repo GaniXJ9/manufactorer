@@ -361,5 +361,19 @@
     "languageTitle": "Arayüz dili",
     "languageDescription": "Arayüz ve bildirimler için bir dil seçin.",
     "languageSaveFailed": "Dil bu cihazda kaydedildi ancak profilinize kaydedilemedi. Lütfen tekrar deneyin."
+  },
+  "dashboard": {
+    "mapTitle": "Gönderi haritası",
+    "selectLead": "Haritada rotasını vurgulamak için bir gönderi seçin",
+    "noRoutes": "Seçili gönderiler için haritada henüz rota bulunmuyor",
+    "noCoordinates": "Koordinat yok",
+    "fitAll": "Tüm rotaları göster",
+    "expandMap": "Haritayı tam ekran aç",
+    "collapseMap": "Tam ekrandan çık",
+    "zoomIn": "Yakınlaştır",
+    "zoomOut": "Uzaklaştır",
+    "details": "Gönderi ayrıntılarını görüntüle",
+    "clearSelection": "Gönderi seçimini kaldır",
+    "loadMore": "Daha fazla yükle"
   }
 }

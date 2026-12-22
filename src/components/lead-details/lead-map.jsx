@@ -8,18 +8,10 @@ import {
   TileLayer,
   useMap,
 } from "react-leaflet";
-import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { fetchCachedRoute } from "../../shared/helpers/route-cache";
+import { createRouteMarker } from "../../shared/ui/route-marker";
 import "./lead-map.css";
-
-const createMarkerIcon = (label) =>
-  L.divIcon({
-    className: "custom-marker-wrapper",
-    html: `<div class="map-marker"><div class="map-marker__circle"><div class="map-marker__content">${label}</div></div></div>`,
-    iconSize: [34, 48],
-    iconAnchor: [17, 48],
-  });
 
 const getPosition = (point) => {
   if (point?.lat == null || point?.lon == null) return null;
@@ -38,12 +30,12 @@ const getPosition = (point) => {
 function FitRoute({ positions }) {
   const map = useMap();
   useEffect(() => {
-    map.fitBounds(positions, { padding: [40, 50], maxZoom: 13 });
+    map.fitBounds(positions, { paddingTopLeft: [40, 65], paddingBottomRight: [40, 40], maxZoom: 13 });
   }, [map, positions]);
   return null;
 }
 
-function RouteMap({ points, coordinates }) {
+function RouteMap({ points, coordinates, leadNumber }) {
   const { t } = useTranslation();
   const [route, setRoute] = useState(null);
   const [error, setError] = useState("");
@@ -90,7 +82,7 @@ function RouteMap({ points, coordinates }) {
           <Marker
             key={label}
             position={position}
-            icon={createMarkerIcon(label)}
+            icon={createRouteMarker(label, leadNumber)}
           />
         ))}
         {route && <Polyline positions={route} color="blue" weight={4} />}
@@ -123,6 +115,6 @@ export default function LeadMap({ leadData }) {
     .map(({ position: [lat, lon] }) => `${lon},${lat}`)
     .join(";");
   return (
-    <RouteMap key={coordinates} points={points} coordinates={coordinates} />
+    <RouteMap key={coordinates} points={points} coordinates={coordinates} leadNumber={leadData?.num} />
   );
 }

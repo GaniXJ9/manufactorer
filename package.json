@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
+    "test": "node --test",
     "check:i18n": "node scripts/check-locales.mjs",
     "preview": "vite preview",
     "deploy": "vite build && node deploy.js"

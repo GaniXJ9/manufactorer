@@ -9,7 +9,7 @@ const LeadCustomerInfo = ({ leadData }) => {
   const { t } = useTranslation();
   const customer = leadData?.customer;
 
-  if (!customer?.name)
+  if (!customer)
     return (
       <Section
         title={t("lead.customerDetails")}
@@ -38,10 +38,13 @@ const LeadCustomerInfo = ({ leadData }) => {
           },
         }}
       >
-        <InfoItem label={t("common.name")} value={customer.name} />
+        <InfoItem label={t("common.name")} value={customer.fullName} />
         <InfoItem label={t("common.phoneNumber")} value={customer.tel} />
         <InfoItem label={t("common.bin")} value={customer.bin} />
-        <InfoItem label={t("common.contactPerson")} value={customer.contact_person} />
+        <InfoItem
+          label={t("common.contactPerson")}
+          value={customer.contact_person}
+        />
       </Box>
     </Section>
   );

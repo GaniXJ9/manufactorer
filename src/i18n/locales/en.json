@@ -361,5 +361,19 @@
     "languageTitle": "Interface language",
     "languageDescription": "Choose the language for the interface and notifications.",
     "languageSaveFailed": "The language is saved on this device, but could not be saved to your profile. Please try again."
+  },
+  "dashboard": {
+    "mapTitle": "Lead map",
+    "selectLead": "Select a lead to highlight its route on the map",
+    "noRoutes": "No map routes are available for the selected leads yet",
+    "noCoordinates": "No coordinates",
+    "fitAll": "Show all routes",
+    "expandMap": "Expand map",
+    "collapseMap": "Collapse map",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "details": "View lead details",
+    "clearSelection": "Clear lead selection",
+    "loadMore": "Load more"
   }
 }

@@ -361,5 +361,19 @@
     "languageTitle": "Langue de l’interface",
     "languageDescription": "Choisissez la langue de l’interface et des notifications.",
     "languageSaveFailed": "La langue est enregistrée sur cet appareil, mais n’a pas pu être enregistrée dans votre profil. Réessayez."
+  },
+  "dashboard": {
+    "mapTitle": "Carte d'expédition",
+    "selectLead": "Sélectionnez un envoi pour mettre en évidence son itinéraire sur la carte",
+    "noRoutes": "Aucun itinéraire n'est encore disponible sur la carte pour les envois sélectionnés",
+    "noCoordinates": "Aucune coordonnée",
+    "fitAll": "Afficher tous les itinéraires",
+    "expandMap": "Afficher la carte en plein écran",
+    "collapseMap": "Quitter le plein écran",
+    "zoomIn": "Zoomer",
+    "zoomOut": "Dézoomer",
+    "details": "Afficher les détails de l'expédition",
+    "clearSelection": "Annuler la sélection de l'envoi",
+    "loadMore": "Charger plus"
   }
 }

@@ -361,5 +361,19 @@
     "languageTitle": "Idioma de la interfaz",
     "languageDescription": "Elige el idioma de la interfaz y las notificaciones.",
     "languageSaveFailed": "El idioma se guardó en este dispositivo, pero no se pudo guardar en tu perfil. Inténtalo de nuevo."
+  },
+  "dashboard": {
+    "mapTitle": "mapa de envío",
+    "selectLead": "Seleccione un envío para resaltar su ruta en el mapa",
+    "noRoutes": "Todavía no hay rutas disponibles en el mapa para los envíos seleccionados",
+    "noCoordinates": "Sin coordenadas",
+    "fitAll": "Mostrar todas las rutas",
+    "expandMap": "Abrir mapa a pantalla completa",
+    "collapseMap": "Salir de pantalla completa",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar",
+    "details": "Ver detalles del envío",
+    "clearSelection": "Quitar selección del envío",
+    "loadMore": "Cargar más"
   }
 }

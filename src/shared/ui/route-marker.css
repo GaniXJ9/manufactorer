@@ -1,0 +1,76 @@
+.route-marker-wrapper {
+  background: transparent;
+  border: 0;
+}
+
+.route-marker {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 30px;
+  height: 48px;
+}
+
+.route-marker::before,
+.route-marker::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.route-marker::before {
+  top: 24px;
+  width: 10px;
+  height: 24px;
+  background: var(--route-marker-color);
+  z-index: 1;
+}
+
+.route-marker::after {
+  top: 22px;
+  width: 15px;
+  height: 26px;
+  background: #fff;
+  z-index: 0;
+}
+
+.route-marker__circle {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 30px;
+  height: 30px;
+  padding: 1px;
+  border: 2.5px solid #fff;
+  border-radius: 50%;
+  background: var(--route-marker-color);
+  color: #fff;
+  font-family: Arial, "Helvetica Neue", sans-serif;
+  font-weight: 700;
+  direction: ltr;
+  box-shadow: 0 1px 6px rgb(0 0 0 / 30%);
+}
+
+.route-marker__label {
+  font-size: 15px;
+  line-height: 15px;
+}
+
+.route-marker__label--waypoint {
+  font-size: 10px;
+}
+
+.route-marker__number {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 6.5px;
+  line-height: 8px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

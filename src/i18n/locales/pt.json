@@ -361,5 +361,19 @@
     "languageTitle": "Idioma da interface",
     "languageDescription": "Escolha o idioma da interface e das notificações.",
     "languageSaveFailed": "O idioma foi salvo neste dispositivo, mas não foi possível salvá-lo no seu perfil. Tente novamente."
+  },
+  "dashboard": {
+    "mapTitle": "Mapa de remessa",
+    "selectLead": "Selecione uma remessa para destacar sua rota no mapa",
+    "noRoutes": "Ainda não há rotas disponíveis no mapa para as remessas selecionadas",
+    "noCoordinates": "Sem coordenadas",
+    "fitAll": "Mostrar todas as rotas",
+    "expandMap": "Exibir mapa em tela cheia",
+    "collapseMap": "Sair da tela cheia",
+    "zoomIn": "Aproximar",
+    "zoomOut": "Afastar",
+    "details": "Ver detalhes da remessa",
+    "clearSelection": "Limpar seleção da remessa",
+    "loadMore": "Carregar mais"
   }
 }

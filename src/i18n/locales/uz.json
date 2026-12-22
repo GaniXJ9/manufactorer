@@ -361,5 +361,19 @@
     "languageTitle": "Interfeys tili",
     "languageDescription": "Interfeys va bildirishnomalar uchun tilni tanlang.",
     "languageSaveFailed": "Til ushbu qurilmada saqlandi, ammo profilingizda saqlanmadi. Qayta urinib ko‘ring."
+  },
+  "dashboard": {
+    "mapTitle": "Yuk tashish xaritasi",
+    "selectLead": "Xaritadagi marshrutini ta'kidlash uchun jo'natishni tanlang",
+    "noRoutes": "Tanlangan jo‘natmalar uchun xaritada hozircha yo‘nalishlar yo‘q",
+    "noCoordinates": "Koordinatalar yo'q",
+    "fitAll": "Barcha yo‘nalishlarni ko‘rsatish",
+    "expandMap": "Xaritani to‘liq ekranda ochish",
+    "collapseMap": "To‘liq ekrandan chiqish",
+    "zoomIn": "Yaqinlashtirish",
+    "zoomOut": "Uzoqlashtirish",
+    "details": "Yuk tashish tafsilotlarini ko'rish",
+    "clearSelection": "Jo‘natma tanlovini bekor qilish",
+    "loadMore": "Yana yuklash"
   }
 }

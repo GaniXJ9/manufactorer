@@ -361,5 +361,19 @@
     "languageTitle": "Sprache der Benutzeroberfläche",
     "languageDescription": "Wählen Sie die Sprache für die Benutzeroberfläche und Benachrichtigungen.",
     "languageSaveFailed": "Die Sprache wurde auf diesem Gerät gespeichert, konnte aber nicht in Ihrem Profil gespeichert werden. Bitte versuchen Sie es erneut."
+  },
+  "dashboard": {
+    "mapTitle": "Sendungskarte",
+    "selectLead": "Wählen Sie eine Sendung aus, um deren Route auf der Karte hervorzuheben",
+    "noRoutes": "Für die ausgewählten Sendungen sind noch keine Routen auf der Karte verfügbar",
+    "noCoordinates": "Keine Koordinaten",
+    "fitAll": "Alle Routen anzeigen",
+    "expandMap": "Karte im Vollbild anzeigen",
+    "collapseMap": "Vollbild verlassen",
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Verkleinern",
+    "details": "Sendungsdetails anzeigen",
+    "clearSelection": "Sendungsauswahl aufheben",
+    "loadMore": "Mehr laden"
   }
 }
