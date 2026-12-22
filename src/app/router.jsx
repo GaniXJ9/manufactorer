@@ -5,6 +5,7 @@ import Leads from "../pages/leads";
 import Distributors from "../pages/distributors";
 import LeadDetails from "../pages/leads/lead-details";
 import Profile from "../pages/profile";
+import Settings from "../pages/settings";
 
 export const router = createBrowserRouter(
   [
@@ -20,6 +21,14 @@ export const router = createBrowserRouter(
         title: "nav.home",
       },
       children: [
+        {
+          path: "/settings",
+          element: <Settings />,
+          handle: {
+            breadcrumb: "nav.settings",
+            title: "nav.settings",
+          },
+        },
         {
           path: "/profile",
           element: <Profile />,

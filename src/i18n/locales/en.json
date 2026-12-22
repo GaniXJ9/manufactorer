@@ -353,5 +353,10 @@
     "requestBody": "Hello! I have a question",
     "copied": "Copied",
     "copyNumber": "Copy number"
+  },
+  "settings": {
+    "languageTitle": "Interface language",
+    "languageDescription": "Choose the language for the interface and notifications.",
+    "languageSaveFailed": "The language is saved on this device, but could not be saved to your profile. Please try again."
   }
 }

@@ -353,5 +353,10 @@
     "requestBody": "Olá! Eu tenho uma pergunta",
     "copied": "Copiado",
     "copyNumber": "Número da cópia"
+  },
+  "settings": {
+    "languageTitle": "Idioma da interface",
+    "languageDescription": "Escolha o idioma da interface e das notificações.",
+    "languageSaveFailed": "O idioma foi salvo neste dispositivo, mas não foi possível salvá-lo no seu perfil. Tente novamente."
   }
 }

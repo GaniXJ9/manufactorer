@@ -353,5 +353,10 @@
     "requestBody": "Merhaba! bir sorum var",
     "copied": "Kopyalandı",
     "copyNumber": "Kopya numarası"
+  },
+  "settings": {
+    "languageTitle": "Arayüz dili",
+    "languageDescription": "Arayüz ve bildirimler için bir dil seçin.",
+    "languageSaveFailed": "Dil bu cihazda kaydedildi ancak profilinize kaydedilemedi. Lütfen tekrar deneyin."
   }
 }

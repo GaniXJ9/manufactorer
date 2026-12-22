@@ -353,5 +353,10 @@
     "requestBody": "Bonjour ! j'ai une question",
     "copied": "Copié",
     "copyNumber": "numéro de copie"
+  },
+  "settings": {
+    "languageTitle": "Langue de l’interface",
+    "languageDescription": "Choisissez la langue de l’interface et des notifications.",
+    "languageSaveFailed": "La langue est enregistrée sur cet appareil, mais n’a pas pu être enregistrée dans votre profil. Réessayez."
   }
 }

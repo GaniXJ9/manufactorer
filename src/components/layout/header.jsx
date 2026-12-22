@@ -3,6 +3,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import NotificationsBlock from "./notifications/notifications-block";
 import { LanguageSwitcher } from "./language-switcher";
 import SupportContacts from "./support-contacts";
+import { initializeLanguagePreference } from "../../shared/helpers/language-preference";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
   Alert,
@@ -92,7 +93,9 @@ export function Header() {
 
   useEffect(() => {
     const controller = new AbortController();
-    getProfile(controller.signal).catch(() => {
+    getProfile(controller.signal).then(({ data }) => {
+      if (!controller.signal.aborted) initializeLanguagePreference(data.language);
+    }).catch(() => {
       // Keep the email and initial fallback if the profile is unavailable.
     });
     return () => controller.abort();
@@ -378,7 +381,7 @@ export function Header() {
       >
         <MenuItem onClick={() => handleNavigate("/profile")}>{t("nav.profile")}</MenuItem>
 
-        <MenuItem disabled>
+        <MenuItem onClick={() => handleNavigate("/settings")}>
           {t("nav.settings")}
         </MenuItem>
 

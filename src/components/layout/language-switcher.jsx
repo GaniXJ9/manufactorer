@@ -1,48 +1,18 @@
-import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { MenuItem, Select } from "@mui/material";
-import { getDirection, normalizeLanguage } from "../../i18n/languages";
-import { getLanguages } from "../../shared/api/languages";
+import { getDirection } from "../../i18n/languages";
+import { useLanguagePreference } from "../../shared/hooks/use-language-preference";
 
 export function LanguageSwitcher() {
-  const { t, i18n } = useTranslation();
-
-  const [languages, setLanguages] = useState([]);
-  const [loadError, setLoadError] = useState(false);
-
-  const language = normalizeLanguage(i18n.resolvedLanguage);
+  const { t } = useTranslation();
+  const { languages, currentLanguage: language, isSaving, loadError, saveError, changeLanguage } = useLanguagePreference();
 
   const selectedLanguage = languages.some(({ code }) => code === language)
     ? language
     : "";
 
-  useEffect(() => {
-    const controller = new AbortController();
-
-    getLanguages(controller.signal)
-      .then(({ data }) => {
-        if (controller.signal.aborted) return;
-
-        const availableLanguages = data.results;
-        setLanguages(availableLanguages);
-
-        const currentLanguage = normalizeLanguage(i18n.resolvedLanguage);
-        if (
-          availableLanguages.length &&
-          !availableLanguages.some(({ code }) => code === currentLanguage)
-        ) {
-          i18n.changeLanguage(availableLanguages[0].code);
-        }
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setLoadError(true);
-      });
-
-    return () => controller.abort();
-  }, [i18n]);
-
   const handleChange = (event) => {
-    i18n.changeLanguage(event.target.value);
+    changeLanguage(event.target.value);
   };
 
   return (
@@ -50,9 +20,9 @@ export function LanguageSwitcher() {
       size="small"
       value={selectedLanguage}
       onChange={handleChange}
-      disabled={!languages.length}
-      error={loadError}
-      title={loadError ? t("errors.action") : undefined}
+      disabled={isSaving || !languages.length}
+      error={loadError || saveError}
+      title={loadError ? t("errors.action") : saveError ? t("settings.languageSaveFailed") : undefined}
       displayEmpty
       renderValue={(value) => (value || language).toUpperCase()}
       inputProps={{ "aria-label": t("language.select") }}
@@ -75,10 +45,10 @@ export function LanguageSwitcher() {
         "& .MuiSelect-select": { py: 1, pl: 1.25 },
       }}
     >
-      {languages.map(({ code, name }) => (
+      {languages.map(({ code, label }) => (
         <MenuItem key={code} value={code}>
           <span lang={code} dir={getDirection(code)}>
-            {name}
+            {label}
           </span>
         </MenuItem>
       ))}

@@ -353,5 +353,10 @@
     "requestBody": "Hallo! Ich habe eine Frage",
     "copied": "Kopiert",
     "copyNumber": "Nummer kopieren"
+  },
+  "settings": {
+    "languageTitle": "Sprache der Benutzeroberfläche",
+    "languageDescription": "Wählen Sie die Sprache für die Benutzeroberfläche und Benachrichtigungen.",
+    "languageSaveFailed": "Die Sprache wurde auf diesem Gerät gespeichert, konnte aber nicht in Ihrem Profil gespeichert werden. Bitte versuchen Sie es erneut."
   }
 }

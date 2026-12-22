@@ -353,5 +353,10 @@
     "requestBody": "Salom! Menda savol bor",
     "copied": "Nusxalangan",
     "copyNumber": "Raqamni nusxalash"
+  },
+  "settings": {
+    "languageTitle": "Interfeys tili",
+    "languageDescription": "Interfeys va bildirishnomalar uchun tilni tanlang.",
+    "languageSaveFailed": "Til ushbu qurilmada saqlandi, ammo profilingizda saqlanmadi. Qayta urinib ko‘ring."
   }
 }

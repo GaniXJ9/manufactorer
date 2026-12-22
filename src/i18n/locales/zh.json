@@ -353,5 +353,10 @@
     "requestBody": "你好！我有一个问题",
     "copied": "已复制",
     "copyNumber": "副本编号"
+  },
+  "settings": {
+    "languageTitle": "界面语言",
+    "languageDescription": "选择界面和通知的显示语言。",
+    "languageSaveFailed": "语言已保存在此设备上，但无法保存到您的个人资料。请重试。"
   }
 }
