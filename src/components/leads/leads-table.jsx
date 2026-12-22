@@ -1,28 +1,33 @@
 import { useTranslation } from "react-i18next";
-import { DataGrid } from "@mui/x-data-grid";
+import { forwardRef } from "react";
+import { DataGrid, GridRow } from "@mui/x-data-grid";
 import Paper from "@mui/material/Paper";
 import { Box } from "@mui/material";
-import { NavLink } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import RenderStatus from "../../shared/ui/render-status";
 import { getDataGridLocale } from "../../i18n/data-grid";
+import ActionTooltip from "../../shared/action-tooltip";
+
+const LeadTableRow = forwardRef(function LeadTableRow(props, ref) {
+  const { t } = useTranslation();
+
+  return (
+    <ActionTooltip title={t("leads.openOnDoubleClick")} describeChild followCursor enterDelay={400}>
+      <GridRow {...props} ref={ref} />
+    </ActionTooltip>
+  );
+});
+
+const tableSlots = { row: LeadTableRow };
 
 const LeadsTable = ({ leads }) => {
   const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
   const columns = [
     {
-      field: "id",
-      headerName: "ID",
+      field: "num",
+      headerName: t("leads.number"),
       width: 200,
-      renderCell: ({ row }) => (
-        <NavLink
-          to={`/leads/${row.id}`}
-          style={{
-            textDecoration: "none",
-          }}
-        >
-          {row.id}
-        </NavLink>
-      ),
     },
     {
       field: "status",
@@ -41,7 +46,6 @@ const LeadsTable = ({ leads }) => {
         </Box>
       ),
     },
-    { field: "num", headerName: t("leads.number"), width: 200 },
     {
       field: "driver",
       headerName: t("leads.driver"),
@@ -87,11 +91,19 @@ const LeadsTable = ({ leads }) => {
         rows={leads}
         getRowId={(row) => row.id}
         columns={columns}
-        checkboxSelection
+        slots={tableSlots}
+        onRowDoubleClick={({ id }) => navigate(`/leads/${id}`)}
+        onCellKeyDown={({ id }, event) => {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            navigate(`/leads/${id}`);
+          }
+        }}
         sx={{
           border: 0,
           boxShadow: 0,
           minHeight: "80vh",
+          "& .MuiDataGrid-row": { cursor: "pointer" },
           "& .MuiDataGrid-row:nth-of-type(even)": {
             backgroundColor: "#f5f7fa",
           },

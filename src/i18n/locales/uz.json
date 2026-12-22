@@ -107,6 +107,7 @@
     "coordinatesRequired": "Yo‘nalishni ko‘rsatish uchun barcha tashuv nuqtalarining koordinatalari kerak."
   },
   "leads": {
+    "openOnDoubleClick": "Tashuvni ochish uchun ikki marta bosing",
     "status": "Holat",
     "number": "Raqam",
     "driver": "Haydovchi",

@@ -107,6 +107,7 @@
     "coordinatesRequired": "Les coordonnées de tous les points du transport sont nécessaires pour afficher l’itinéraire."
   },
   "leads": {
+    "openOnDoubleClick": "Double-cliquez pour ouvrir le transport",
     "status": "Statut",
     "number": "Numéro",
     "driver": "Chauffeur",

@@ -3,6 +3,7 @@ import { Outlet } from "react-router-dom";
 
 import NotificationSnackbar from "./notifications/notification-snackbar";
 import { Header } from "./header";
+import { DocumentTitleManager } from "./document-title-manager";
 import { useEffect } from "react";
 import { connectNotifications } from "../../app/context/notifications/connect-notification";
 import { useNotificationsContext } from "../../app/context/notifications/use-notifications-context";
@@ -19,7 +20,7 @@ export function AppLayout() {
 
   return (
     <Box sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
-      {/* <DocumentTitleManager /> */}
+      <DocumentTitleManager />
       <Header />
       <NotificationSnackbar />
 

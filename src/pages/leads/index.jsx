@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Alert, Box, Button, CircularProgress, Pagination, Stack } from "@mui/material";
+import { Alert, Box, CircularProgress, InputAdornment, Pagination, Paper, Stack } from "@mui/material";
+import SearchIcon from "@mui/icons-material/Search";
 import RootLayout from "../../components/layout/root-layout";
 import { PageHeading } from "../../components/layout/page-heading";
 import LeadCard from "../../components/leads/lead-card";
@@ -9,6 +10,7 @@ import { useEffect, useState } from "react";
 import { useLeadsContext } from "../../app/context/leads/use-leads-context";
 import { VIEWS } from "../../shared/const/view";
 import LeadsTable from "../../components/leads/leads-table";
+import PrimaryButton from "../../shared/primary-button";
 
 const Leads = () => {
   const { t } = useTranslation();
@@ -58,73 +60,109 @@ const Leads = () => {
   const pageCount = Math.max(1, Math.ceil(pagination.count / pagination.per_page));
 
   return (
-    <RootLayout>
+    <RootLayout sx={{ px: { xs: 2, sm: 3 }, pt: 13, pb: 3 }}>
       <PageHeading
         title={t("nav.leads")}
         subtitle={t("leads.subtitle")}
+        sx={{
+          mb: 2.5,
+          "& h1": { fontSize: { xs: 24, sm: 26 } },
+          "& p": { fontSize: 14, mt: 0.5 },
+        }}
       />
 
-      <Box component="form" onSubmit={applyFilters} sx={{ display: "flex", flexWrap: "wrap", gap: 2, my: 2 }}>
-        <FormInput
-          label={t("leads.createdFrom")} type="date" size="small"
-          value={filters.date_from}
-          onChange={(event) => setFilters({ ...filters, date_from: event.target.value })}
-          slotProps={{ htmlInput: { max: filters.date_to || undefined } }}
-        />
-        <FormInput
-          label={t("leads.createdTo")} type="date" size="small"
-          value={filters.date_to}
-          onChange={(event) => setFilters({ ...filters, date_to: event.target.value })}
-          slotProps={{ htmlInput: { min: filters.date_from || undefined } }}
-        />
-        <FormInput
-          label={t("leads.customerId")} size="small"
-          value={filters.customer_id}
-          onChange={(event) => setFilters({ ...filters, customer_id: event.target.value })}
-        />
-        <Button type="submit" variant="contained" disabled={loading}>{t("leads.apply")}</Button>
-        <Button onClick={resetFilters} disabled={loading}>{t("leads.reset")}</Button>
-      </Box>
-
-      <Box
+      <Paper
+        component="form"
+        onSubmit={applyFilters}
+        variant="outlined"
         sx={{
-          display: "flex",
-          alignItems: "center",
-          gap: 1,
-          mx: "auto",
-          flexDirection: {
-            xs: "column",
-            sm: "row",
-          },
-          width: {
-            xs: "100%",
-            sm: isCardView ? "60%" : "100%",
-          },
+          width: "100%",
+          minWidth: 0,
+          p: 2,
+          borderRadius: 4,
+          borderColor: "divider",
+          containerType: "inline-size",
         }}
       >
-        <ViewTabs view={view} setView={setView} />
-        <FormInput
-          size="small"
-          label={t("leads.search")}
-          value={search}
-          onChange={(event) => {
-            setSearch(event.target.value);
-          }}
-          fullWidth
+        <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 1.5, mb: 2 }}>
+          <ViewTabs
+            view={view}
+            setView={setView}
+            sx={{
+              width: "auto",
+              mx: 0,
+              "& .MuiToggleButton-root": {
+                width: 40,
+                height: 40,
+                p: 0,
+                borderRadius: 1,
+              },
+              "& .MuiSvgIcon-root": { fontSize: 18 },
+            }}
+          />
+          <Stack direction="row" spacing={1} useFlexGap sx={{ ml: "auto", flexWrap: "wrap" }}>
+            <PrimaryButton type="submit" size="small" disabled={loading} text={t("leads.apply")} sx={{ minHeight: 36, px: 2, fontSize: 13, fontWeight: 500 }} />
+            <PrimaryButton type="button" size="small" variant="outlined" onClick={resetFilters} disabled={loading} text={t("leads.reset")} sx={{ minHeight: 36, px: 2, fontSize: 13 }} />
+          </Stack>
+        </Box>
+        <Box
           sx={{
-            width: { xs: "100%", sm: 300 },
-            maxWidth: { sm: 300 },
-            minWidth: 0,
-            flexShrink: 1,
-            ml: { sm: "auto" },
-            my: 1,
+            display: "grid",
+            gridTemplateColumns: "minmax(0, 1fr)",
+            gap: 2,
+            "@container (min-width: 560px)": {
+              gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+            },
+            "@container (min-width: 1000px)": {
+              gridTemplateColumns: "minmax(0, 4fr) repeat(3, minmax(0, 1fr))",
+            },
+            "& .MuiOutlinedInput-root": { height: 40, fontSize: 14 },
+            "& .MuiInputLabel-root": { fontSize: 14 },
           }}
-        />
-      </Box>
+        >
+          <FormInput
+            size="small"
+            label={t("leads.search")}
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            onKeyDown={(event) => { if (event.key === "Enter") event.preventDefault(); }}
+            fullWidth
+            slotProps={{ input: { startAdornment: <InputAdornment position="start"><SearchIcon sx={{ color: "text.secondary", fontSize: 18 }} /></InputAdornment> } }}
+            sx={{
+              minWidth: 0,
+              gridColumn: "1 / -1",
+              "@container (min-width: 1000px)": { gridColumn: "auto" },
+            }}
+          />
+          <FormInput
+            size="small"
+            label={t("leads.createdFrom")} type="date"
+            value={filters.date_from}
+            onChange={(event) => setFilters({ ...filters, date_from: event.target.value })}
+            slotProps={{ htmlInput: { max: filters.date_to || undefined } }}
+            fullWidth
+          />
+          <FormInput
+            size="small"
+            label={t("leads.createdTo")} type="date"
+            value={filters.date_to}
+            onChange={(event) => setFilters({ ...filters, date_to: event.target.value })}
+            slotProps={{ htmlInput: { min: filters.date_from || undefined } }}
+            fullWidth
+          />
+          <FormInput
+            size="small"
+            label={t("leads.customerId")}
+            value={filters.customer_id}
+            onChange={(event) => setFilters({ ...filters, customer_id: event.target.value })}
+            fullWidth
+          />
+        </Box>
+      </Paper>
 
       <Box sx={{ mt: 3, mx: "auto", width: { xs: "100%", sm: isCardView ? "60%" : "100%" } }}>
         {loading && <CircularProgress aria-label={t("leads.loading")} />}
-        {!loading && error && <Alert severity="error" action={<Button color="inherit" onClick={() => setParams({ ...params })}>{t("common.retry")}</Button>}>{t(error)}</Alert>}
+        {!loading && error && <Alert severity="error" action={<PrimaryButton variant="text" color="inherit" onClick={() => setParams({ ...params })} text={t("common.retry")} />}>{t(error)}</Alert>}
         {!loading && !error && visibleLeads.length === 0 && (
           <Alert severity="info">{t("common.empty")}</Alert>
         )}

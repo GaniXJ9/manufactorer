@@ -107,6 +107,7 @@
     "coordinatesRequired": "يلزم توفر إحداثيات جميع نقاط الشحنة لعرض المسار."
   },
   "leads": {
+    "openOnDoubleClick": "انقر مرتين لفتح الشحنة",
     "status": "الحالة",
     "number": "الرقم",
     "driver": "السائق",

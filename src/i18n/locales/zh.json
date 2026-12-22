@@ -107,6 +107,7 @@
     "coordinatesRequired": "显示路线需要所有运输地点的坐标。"
   },
   "leads": {
+    "openOnDoubleClick": "双击打开运输详情",
     "status": "状态",
     "number": "编号",
     "driver": "司机",

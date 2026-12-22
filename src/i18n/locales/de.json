@@ -107,6 +107,7 @@
     "coordinatesRequired": "Zur Anzeige der Route werden die Koordinaten aller Transportpunkte benötigt."
   },
   "leads": {
+    "openOnDoubleClick": "Doppelklicken, um den Transport zu öffnen",
     "status": "Status",
     "number": "Nummer",
     "driver": "Fahrer",

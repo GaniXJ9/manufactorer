@@ -50,7 +50,7 @@ export const router = createBrowserRouter(
           handle: {
             breadcrumb: "nav.lead",
             breadcrumbParents: [{ to: "/leads", label: "nav.leads" }],
-            title: "nav.leads",
+            title: "nav.lead",
           },
         },
         {

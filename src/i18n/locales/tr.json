@@ -107,6 +107,7 @@
     "coordinatesRequired": "Güzergâhı göstermek için tüm taşıma noktalarının koordinatları gereklidir."
   },
   "leads": {
+    "openOnDoubleClick": "Taşımayı açmak için çift tıklayın",
     "status": "Durum",
     "number": "Numara",
     "driver": "Sürücü",

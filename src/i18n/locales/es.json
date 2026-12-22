@@ -107,6 +107,7 @@
     "coordinatesRequired": "Se necesitan las coordenadas de todos los puntos del transporte para mostrar la ruta."
   },
   "leads": {
+    "openOnDoubleClick": "Haga doble clic para abrir el transporte",
     "status": "Estado",
     "number": "Número",
     "driver": "Conductor",
