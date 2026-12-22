@@ -107,6 +107,9 @@
     "coordinatesRequired": "Güzergâhı göstermek için tüm taşıma noktalarının koordinatları gereklidir."
   },
   "leads": {
+    "finished": "Tamamlananlar",
+    "unfinished": "Tamamlanmayanlar",
+    "statsError": "Sevkiyat istatistikleri yüklenemedi. Lütfen tekrar deneyin.",
     "openOnDoubleClick": "Taşımayı açmak için çift tıklayın",
     "status": "Durum",
     "number": "Numara",

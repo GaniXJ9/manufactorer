@@ -107,6 +107,9 @@
     "coordinatesRequired": "Coordinates of all shipment points are required to display the route."
   },
   "leads": {
+    "finished": "Completed",
+    "unfinished": "Unfinished",
+    "statsError": "Could not load shipment statistics. Please try again.",
     "openOnDoubleClick": "Double-click to open the shipment",
     "status": "Status",
     "number": "Number",

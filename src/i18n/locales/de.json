@@ -107,6 +107,9 @@
     "coordinatesRequired": "Zur Anzeige der Route werden die Koordinaten aller Transportpunkte benötigt."
   },
   "leads": {
+    "finished": "Abgeschlossen",
+    "unfinished": "Nicht abgeschlossen",
+    "statsError": "Die Transportstatistik konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
     "openOnDoubleClick": "Doppelklicken, um den Transport zu öffnen",
     "status": "Status",
     "number": "Nummer",

@@ -107,6 +107,9 @@
     "coordinatesRequired": "Yo‘nalishni ko‘rsatish uchun barcha tashuv nuqtalarining koordinatalari kerak."
   },
   "leads": {
+    "finished": "Tugallangan",
+    "unfinished": "Tugallanmagan",
+    "statsError": "Tashish statistikasini yuklab bo‘lmadi. Qayta urinib ko‘ring.",
     "openOnDoubleClick": "Tashuvni ochish uchun ikki marta bosing",
     "status": "Holat",
     "number": "Raqam",

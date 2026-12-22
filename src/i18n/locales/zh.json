@@ -107,6 +107,9 @@
     "coordinatesRequired": "显示路线需要所有运输地点的坐标。"
   },
   "leads": {
+    "finished": "已完成",
+    "unfinished": "未完成",
+    "statsError": "无法加载运输统计数据，请重试。",
     "openOnDoubleClick": "双击打开运输详情",
     "status": "状态",
     "number": "编号",

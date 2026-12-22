@@ -1,12 +1,14 @@
 import { useTranslation } from "react-i18next";
-import { Alert, Box, CircularProgress, InputAdornment, Pagination, Paper, Stack } from "@mui/material";
+import { Alert, Box, CircularProgress, FormControlLabel, InputAdornment, Pagination, Paper, Stack, Switch } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import RootLayout from "../../components/layout/root-layout";
 import { PageHeading } from "../../components/layout/page-heading";
 import LeadCard from "../../components/leads/lead-card";
 import ViewTabs from "../../shared/view-tabs";
 import FormInput from "../../shared/input/form-input";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { getLeadListParams } from "../../shared/helpers/lead-list-params";
 import { useLeadsContext } from "../../app/context/leads/use-leads-context";
 import { VIEWS } from "../../shared/const/view";
 import LeadsTable from "../../components/leads/leads-table";
@@ -16,29 +18,41 @@ const Leads = () => {
   const { t } = useTranslation();
   const [view, setView] = useState(VIEWS.table);
   const [search, setSearch] = useState("");
-  const [filters, setFilters] = useState({ date_from: "", date_to: "", customer_id: "" });
-  const [params, setParams] = useState({});
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [filters, setFilters] = useState({ customer_id: searchParams.get("customer_id") || "" });
+  const [retryKey, setRetryKey] = useState(0);
+  const params = useMemo(() => getLeadListParams(searchParams), [searchParams]);
   const { leads, loading, error, pagination, fetchLeads } = useLeadsContext();
 
   useEffect(() => {
     const controller = new AbortController();
     fetchLeads(params, controller.signal);
     return () => controller.abort();
-  }, [params, fetchLeads]);
+  }, [params, fetchLeads, retryKey]);
+
+  const updateParams = (changes) => {
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current);
+      next.delete("date_from");
+      next.delete("date_to");
+      Object.entries(changes).forEach(([key, value]) => {
+        if (value === "") next.delete(key);
+        else next.set(key, String(value));
+      });
+      return next;
+    });
+  };
 
   const applyFilters = (event) => {
     event.preventDefault();
     setSearch("");
-    setParams(Object.fromEntries(
-      Object.entries(filters).map(([key, value]) => [key, value.trim()])
-        .filter(([, value]) => value !== ""),
-    ));
+    updateParams({ customer_id: filters.customer_id.trim(), page: 1 });
   };
 
   const resetFilters = () => {
-    setFilters({ date_from: "", date_to: "", customer_id: "" });
+    setFilters({ customer_id: "" });
     setSearch("");
-    setParams({});
+    updateParams({ customer_id: "", page: 1 });
   };
 
   const query = search.trim().toLocaleLowerCase();
@@ -51,7 +65,7 @@ const Leads = () => {
 
   const changePage = (page) => {
     setSearch("");
-    setParams((current) => ({ ...current, page }));
+    updateParams({ page });
   };
 
   const isCardView = view === VIEWS.cards;
@@ -100,6 +114,19 @@ const Leads = () => {
               "& .MuiSvgIcon-root": { fontSize: 18 },
             }}
           />
+          <FormControlLabel
+            control={
+              <Switch
+                checked={params.state === "finished"}
+                onChange={(event) => {
+                  setSearch("");
+                  updateParams({ state: event.target.checked ? "finished" : "active", page: 1 });
+                }}
+              />
+            }
+            label={t("leads.finished")}
+            sx={{ m: 0, "& .MuiFormControlLabel-label": { fontSize: 14 } }}
+          />
           <Stack direction="row" spacing={1} useFlexGap sx={{ ml: "auto", flexWrap: "wrap" }}>
             <PrimaryButton type="submit" size="small" disabled={loading} text={t("leads.apply")} sx={{ minHeight: 36, px: 2, fontSize: 13, fontWeight: 500 }} />
             <PrimaryButton type="button" size="small" variant="outlined" onClick={resetFilters} disabled={loading} text={t("leads.reset")} sx={{ minHeight: 36, px: 2, fontSize: 13 }} />
@@ -111,10 +138,7 @@ const Leads = () => {
             gridTemplateColumns: "minmax(0, 1fr)",
             gap: 2,
             "@container (min-width: 560px)": {
-              gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-            },
-            "@container (min-width: 1000px)": {
-              gridTemplateColumns: "minmax(0, 4fr) repeat(3, minmax(0, 1fr))",
+              gridTemplateColumns: "minmax(0, 3fr) minmax(0, 1fr)",
             },
             "& .MuiOutlinedInput-root": { height: 40, fontSize: 14 },
             "& .MuiInputLabel-root": { fontSize: 14 },
@@ -130,25 +154,7 @@ const Leads = () => {
             slotProps={{ input: { startAdornment: <InputAdornment position="start"><SearchIcon sx={{ color: "text.secondary", fontSize: 18 }} /></InputAdornment> } }}
             sx={{
               minWidth: 0,
-              gridColumn: "1 / -1",
-              "@container (min-width: 1000px)": { gridColumn: "auto" },
             }}
-          />
-          <FormInput
-            size="small"
-            label={t("leads.createdFrom")} type="date"
-            value={filters.date_from}
-            onChange={(event) => setFilters({ ...filters, date_from: event.target.value })}
-            slotProps={{ htmlInput: { max: filters.date_to || undefined } }}
-            fullWidth
-          />
-          <FormInput
-            size="small"
-            label={t("leads.createdTo")} type="date"
-            value={filters.date_to}
-            onChange={(event) => setFilters({ ...filters, date_to: event.target.value })}
-            slotProps={{ htmlInput: { min: filters.date_from || undefined } }}
-            fullWidth
           />
           <FormInput
             size="small"
@@ -162,7 +168,7 @@ const Leads = () => {
 
       <Box sx={{ mt: 3, mx: "auto", width: { xs: "100%", sm: isCardView ? "60%" : "100%" } }}>
         {loading && <CircularProgress aria-label={t("leads.loading")} />}
-        {!loading && error && <Alert severity="error" action={<PrimaryButton variant="text" color="inherit" onClick={() => setParams({ ...params })} text={t("common.retry")} />}>{t(error)}</Alert>}
+        {!loading && error && <Alert severity="error" action={<PrimaryButton variant="text" color="inherit" onClick={() => setRetryKey((value) => value + 1)} text={t("common.retry")} />}>{t(error)}</Alert>}
         {!loading && !error && visibleLeads.length === 0 && (
           <Alert severity="info">{t("common.empty")}</Alert>
         )}

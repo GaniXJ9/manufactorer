@@ -107,6 +107,9 @@
     "coordinatesRequired": "Les coordonnées de tous les points du transport sont nécessaires pour afficher l’itinéraire."
   },
   "leads": {
+    "finished": "Terminées",
+    "unfinished": "Non terminées",
+    "statsError": "Impossible de charger les statistiques des expéditions. Veuillez réessayer.",
     "openOnDoubleClick": "Double-cliquez pour ouvrir le transport",
     "status": "Statut",
     "number": "Numéro",

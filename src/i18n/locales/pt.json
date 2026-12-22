@@ -107,6 +107,9 @@
     "coordinatesRequired": "São necessárias as coordenadas de todos os pontos do transporte para apresentar o percurso."
   },
   "leads": {
+    "finished": "Concluídos",
+    "unfinished": "Não concluídos",
+    "statsError": "Não foi possível carregar as estatísticas de transporte. Tente novamente.",
     "openOnDoubleClick": "Clique duas vezes para abrir o transporte",
     "status": "Estado",
     "number": "Número",
