@@ -345,5 +345,13 @@
     "columnMenuAriaLabel": "Menu de la colonne {{name}}",
     "selectedRows": "Lignes sélectionnées : {{count}}",
     "visibleRows": "{{visible}} sur {{total}}"
+  },
+  "support": {
+    "needHelp": "Besoin d'aide ?",
+    "availability": "Notre équipe d’assistance est disponible 24h/24 et 7j/7",
+    "requestSubject": "demande d'assistance",
+    "requestBody": "Bonjour ! j'ai une question",
+    "copied": "Copié",
+    "copyNumber": "numéro de copie"
   }
 }

@@ -345,5 +345,13 @@
     "current": "Страница {{page}}",
     "rowsPerPage": "Строк на странице:",
     "displayedRows": "{{from}}–{{to}} из {{count}}"
+  },
+  "support": {
+    "needHelp": "Нужна помощь?",
+    "availability": "Наша служба поддержки на связи 24/7",
+    "requestSubject": "Обращение в поддержку",
+    "requestBody": "Здравствуйте! У меня возник вопрос",
+    "copied": "Скопировано",
+    "copyNumber": "Скопировать номер"
   }
 }

@@ -345,5 +345,13 @@
     "columnMenuAriaLabel": "Менюи сутуни {{name}}",
     "selectedRows": "Сатрҳои интихобшуда: {{count}}",
     "visibleRows": "{{visible}} аз {{total}}"
+  },
+  "support": {
+    "needHelp": "Ба кӯмак ниёз доред?",
+    "availability": "Дастаи дастгирии мо 24/7 дастрас аст",
+    "requestSubject": "Дархости дастгирӣ",
+    "requestBody": "Салом! Ман як савол дорам",
+    "copied": "Нусхабардорӣ",
+    "copyNumber": "Рақами нусхабардорӣ"
   }
 }

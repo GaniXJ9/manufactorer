@@ -345,5 +345,13 @@
     "current": "Page {{page}}",
     "rowsPerPage": "Rows per page:",
     "displayedRows": "{{from}}–{{to}} of {{count}}"
+  },
+  "support": {
+    "needHelp": "Need help?",
+    "availability": "Our support team is available 24/7",
+    "requestSubject": "Support request",
+    "requestBody": "Hello! I have a question",
+    "copied": "Copied",
+    "copyNumber": "Copy number"
   }
 }

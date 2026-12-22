@@ -345,5 +345,13 @@
     "columnMenuAriaLabel": "{{name}} کالم کا مینو",
     "selectedRows": "منتخب قطاریں: {{count}}",
     "visibleRows": "{{total}} میں سے {{visible}}"
+  },
+  "support": {
+    "needHelp": "مدد کی ضرورت ہے؟",
+    "availability": "ہماری سپورٹ ٹیم 24/7 دستیاب ہے۔",
+    "requestSubject": "سپورٹ کی درخواست",
+    "requestBody": "ہیلو! میرا ایک سوال ہے۔",
+    "copied": "کاپی کیا گیا۔",
+    "copyNumber": "نمبر کاپی کریں۔"
   }
 }

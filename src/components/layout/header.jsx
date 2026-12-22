@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import NotificationsBlock from "./notifications/notifications-block";
 import { LanguageSwitcher } from "./language-switcher";
+import SupportContacts from "./support-contacts";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
   Alert,
@@ -316,7 +317,9 @@ export function Header() {
           display: "flex",
           flexDirection: "column",
           transition: "width 0.2s",
-          overflow: "hidden",
+          overflowX: "hidden",
+          overflowY: "auto",
+          visibility: { xs: isBurgerOpen ? "visible" : "hidden", sm: "visible" },
           left: 0,
           width: {
             xs: isBurgerOpen ? "100%" : 0,
@@ -346,7 +349,7 @@ export function Header() {
           </IconButton>
         </Box>
 
-        <List sx={{ p: 0 }}>
+        <List sx={{ p: 0, mb: 2 }}>
           {menuItems.map((item) => (
             <MenuLinkItem
               key={item.to}
@@ -355,6 +358,7 @@ export function Header() {
             />
           ))}
         </List>
+        <SupportContacts />
       </Box>
 
       <Menu

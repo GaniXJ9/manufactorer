@@ -345,5 +345,13 @@
     "columnMenuAriaLabel": "{{name}} sütun menüsü",
     "selectedRows": "Seçilen satırlar: {{count}}",
     "visibleRows": "{{total}} satırdan {{visible}}"
+  },
+  "support": {
+    "needHelp": "Yardıma mı ihtiyacınız var?",
+    "availability": "Destek ekibimiz 7/24 hizmetinizdedir",
+    "requestSubject": "Destek talebi",
+    "requestBody": "Merhaba! bir sorum var",
+    "copied": "Kopyalandı",
+    "copyNumber": "Kopya numarası"
   }
 }

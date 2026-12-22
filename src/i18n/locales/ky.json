@@ -345,5 +345,13 @@
     "columnMenuAriaLabel": "{{name}} мамычасынын менюсу",
     "selectedRows": "Тандалган саптар: {{count}}",
     "visibleRows": "{{total}} ичинен {{visible}}"
+  },
+  "support": {
+    "needHelp": "Жардам керекпи?",
+    "availability": "Биздин колдоо тобу 24/7 жеткиликтүү",
+    "requestSubject": "Колдоо өтүнүчү",
+    "requestBody": "Салам! Менин суроом бар",
+    "copied": "Көчүрүлгөн",
+    "copyNumber": "Номерди көчүрүү"
   }
 }

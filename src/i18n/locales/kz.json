@@ -345,5 +345,13 @@
     "current": "{{page}}-бет",
     "rowsPerPage": "Беттегі жолдар:",
     "displayedRows": "{{count}} ішінен {{from}}–{{to}}"
+  },
+  "support": {
+    "needHelp": "Көмек керек пе?",
+    "availability": "Қолдау қызметіміз тәулік бойы байланыста",
+    "requestSubject": "Қолдау қызметіне өтініш",
+    "requestBody": "Сәлеметсіз бе! Менде сұрақ туындады",
+    "copied": "Көшірілді",
+    "copyNumber": "Нөмірді көшіру"
   }
 }

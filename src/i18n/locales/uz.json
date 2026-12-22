@@ -345,5 +345,13 @@
     "columnMenuAriaLabel": "{{name}} ustuni menyusi",
     "selectedRows": "Tanlangan qatorlar: {{count}}",
     "visibleRows": "{{total}} tadan {{visible}} ta"
+  },
+  "support": {
+    "needHelp": "Yordam kerakmi?",
+    "availability": "Bizning qo'llab-quvvatlash guruhimiz 24/7 ishlaydi",
+    "requestSubject": "Qo'llab-quvvatlash so'rovi",
+    "requestBody": "Salom! Menda savol bor",
+    "copied": "Nusxalangan",
+    "copyNumber": "Raqamni nusxalash"
   }
 }

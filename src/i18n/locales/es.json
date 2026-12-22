@@ -345,5 +345,13 @@
     "columnMenuAriaLabel": "Menú de la columna {{name}}",
     "selectedRows": "Filas seleccionadas: {{count}}",
     "visibleRows": "{{visible}} de {{total}}"
+  },
+  "support": {
+    "needHelp": "¿Necesitas ayuda?",
+    "availability": "Nuestro equipo de soporte está disponible 24 horas al día, 7 días a la semana",
+    "requestSubject": "Solicitud de soporte",
+    "requestBody": "¡Hola! tengo una pregunta",
+    "copied": "Copiado",
+    "copyNumber": "número de copia"
   }
 }

@@ -345,5 +345,13 @@
     "columnMenuAriaLabel": "სვეტის მენიუ {{name}}",
     "selectedRows": "მონიშნული სტრიქონები: {{count}}",
     "visibleRows": "{{visible}} / {{total}}"
+  },
+  "support": {
+    "needHelp": "გჭირდებათ დახმარება?",
+    "availability": "ჩვენი მხარდაჭერის გუნდი ხელმისაწვდომია 24/7",
+    "requestSubject": "მხარდაჭერის მოთხოვნა",
+    "requestBody": "გამარჯობა! კითხვა მაქვს",
+    "copied": "გადაწერილი",
+    "copyNumber": "ასლის ნომერი"
   }
 }

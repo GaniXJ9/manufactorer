@@ -345,5 +345,13 @@
     "columnMenuAriaLabel": "قائمة العمود {{name}}",
     "selectedRows": "الصفوف المحددة: {{count}}",
     "visibleRows": "{{visible}} من {{total}}"
+  },
+  "support": {
+    "needHelp": "هل تحتاج إلى مساعدة؟",
+    "availability": "فريق الدعم لدينا متاح 24/7",
+    "requestSubject": "طلب الدعم",
+    "requestBody": "مرحبا! لدي سؤال",
+    "copied": "منقول",
+    "copyNumber": "نسخ الرقم"
   }
 }

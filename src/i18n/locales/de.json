@@ -345,5 +345,13 @@
     "columnMenuAriaLabel": "Spaltenmenü {{name}}",
     "selectedRows": "Ausgewählte Zeilen: {{count}}",
     "visibleRows": "{{visible}} von {{total}}"
+  },
+  "support": {
+    "needHelp": "Brauchen Sie Hilfe?",
+    "availability": "Unser Support-Team steht Ihnen rund um die Uhr zur Verfügung",
+    "requestSubject": "Supportanfrage",
+    "requestBody": "Hallo! Ich habe eine Frage",
+    "copied": "Kopiert",
+    "copyNumber": "Nummer kopieren"
   }
 }
