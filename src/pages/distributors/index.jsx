@@ -201,7 +201,7 @@ const Distributors = () => {
                       const id = customer.id || customer._id;
                       const busy = pendingId === id;
                       const disabled = pendingId !== null || !id;
-                      const date = customer.linkedAt ? new Date(customer.linkedAt) : null;
+                      const date = customer.linked_at ? new Date(customer.linked_at) : null;
                       return (
                         <CustomerCard key={id} customer={customer}>
                           <Stack spacing={2}>

@@ -57,7 +57,7 @@ const Leads = () => {
 
   const query = search.trim().toLocaleLowerCase();
   const visibleLeads = leads.filter((lead) =>
-    [lead.num, lead.customer?.fullName, lead.customer?.name, lead.driver?.fio,
+    [lead.num, lead.customer?.company_name, lead.customer?.name, lead.driver?.fio,
       lead.from_location?.city, lead.from_location?.address,
       lead.to_location?.city, lead.to_location?.address]
       .some((value) => String(value ?? "").toLocaleLowerCase().includes(query)),

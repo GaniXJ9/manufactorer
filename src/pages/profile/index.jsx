@@ -31,7 +31,7 @@ const sections = [
         label: "profile.companyName",
         autoComplete: "organization",
       },
-      { name: "bin", label: "profile.companyBin", numeric: true },
+      { name: "company_bin", label: "profile.companyBin", numeric: true },
       {
         name: "company_address",
         label: "profile.companyAddress",
@@ -49,9 +49,9 @@ const sections = [
   {
     title: "profile.personalSection",
     fields: [
-      { name: "fio", label: "profile.fullName", autoComplete: "name" },
+      { name: "person_fio", label: "profile.fullName", autoComplete: "name" },
       {
-        name: "phone",
+        name: "person_phone",
         label: "profile.phone",
         type: "tel",
         autoComplete: "tel",
@@ -62,16 +62,16 @@ const sections = [
         type: "email",
         autoComplete: "email",
       },
-      { name: "iin", label: "profile.iin", numeric: true },
+      { name: "person_iin", label: "profile.iin", numeric: true },
     ],
   },
   {
     title: "profile.identitySection",
     fields: [
-      { name: "document_number", label: "profile.documentNumber" },
-      { name: "issue_country", label: "profile.issueCountry" },
-      { name: "document_issue_date", label: "profile.issueDate", type: "date" },
-      { name: "document_issued_by", label: "profile.issuedBy" },
+      { name: "person_document_number", label: "profile.documentNumber" },
+      { name: "person_issue_country", label: "profile.issueCountry" },
+      { name: "person_document_issue_date", label: "profile.issueDate", type: "date" },
+      { name: "person_document_issued_by", label: "profile.issuedBy" },
     ],
   },
 ];

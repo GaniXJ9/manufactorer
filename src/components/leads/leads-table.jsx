@@ -59,9 +59,9 @@ const LeadsTable = ({ leads }) => {
       field: "customer",
       headerName: t("common.customer"),
       width: 200,
-      valueGetter: (_, row) => row?.customer?.fullName || row?.customer?.name || "",
+      valueGetter: (_, row) => row?.customer?.company_name || row?.customer?.name || "",
       renderCell: ({ row }) => {
-        return <Box>{row?.customer?.fullName || row?.customer?.name || "-"}</Box>;
+        return <Box>{row?.customer?.company_name || row?.customer?.name || "-"}</Box>;
       },
     },
     {

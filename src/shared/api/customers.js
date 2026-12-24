@@ -9,8 +9,8 @@ export const getCustomers = (q = "", signal) =>
 export const searchCustomers = (q, signal) =>
   api.get("auth/v1/customers", { params: { q: q.trim() }, signal });
 
-export const attachCustomer = (customerId) =>
-  api.post("manufacturer/v1/customers/attach", { customerId });
+export const attachCustomer = (customer_id) =>
+  api.post("manufacturer/v1/customers/attach", { customer_id });
 
 export const detachCustomer = (customerId) =>
   api.delete(`manufacturer/v1/customers/${encodeURIComponent(customerId)}`);

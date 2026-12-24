@@ -45,7 +45,7 @@ const LeadCard = ({ lead }) => {
               fontSize: 20,
             }}
           >
-            {t("common.customerLabel")}{" "}{lead?.customer?.fullName || lead?.customer?.name || t("common.notSpecifiedMale")}
+            {t("common.customerLabel")}{" "}{lead?.customer?.company_name || lead?.customer?.name || t("common.notSpecifiedMale")}
           </Typography>
 
           <Stack

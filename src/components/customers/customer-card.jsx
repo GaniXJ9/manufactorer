@@ -61,7 +61,7 @@ const CustomerCard = ({
               fontWeight: 500,
             }}
           >
-            {customer?.fullName || customer?.name || t("common.notSpecified")}
+            {customer?.company_name || customer?.name || t("common.notSpecified")}
           </Typography>
         </Stack>
 
@@ -83,7 +83,7 @@ const CustomerCard = ({
         {customer?.bank_name && (
           <InfoItem label={t("common.bank")} value={customer.bank_name} />
         )}
-        <InfoItem label={t("common.bin")} value={customer?.bin} />
+        <InfoItem label={t("common.bin")} value={customer?.company_bin} />
         {customer?.legal_address && (
           <InfoItem label={t("partners.address")} value={customer.legal_address} />
         )}

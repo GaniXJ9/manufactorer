@@ -31,7 +31,7 @@ export const NotificationsProvider = ({ children }) => {
         const data = response.data ?? response;
         const items = Array.isArray(data) ? data : (data.results ?? []);
         setNotifications(items);
-        setTotal(Number(data.total ?? data.count ?? items.length));
+        setTotal(Number(data.count ?? items.length));
         setPerPage(Number(data.per_page) || 10);
         const newest = items[0];
         if (

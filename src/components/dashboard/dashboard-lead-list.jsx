@@ -185,11 +185,11 @@ export default function DashboardLeadList({
                         </Typography>
                       </Box>
                     ))}
-                    {lead.customer?.fullName && (
+                    {lead.customer?.company_name && (
                       <Typography
                         sx={{ fontSize: 12, color: "text.secondary" }}
                       >
-                        {lead.customer.fullName}
+                        {lead.customer.company_name}
                       </Typography>
                     )}
                     {!getLeadMapPoints(lead).length && (

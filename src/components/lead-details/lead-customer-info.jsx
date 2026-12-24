@@ -38,12 +38,12 @@ const LeadCustomerInfo = ({ leadData }) => {
           },
         }}
       >
-        <InfoItem label={t("common.name")} value={customer.fullName} />
-        <InfoItem label={t("common.phoneNumber")} value={customer.tel} />
-        <InfoItem label={t("common.bin")} value={customer.bin} />
+        <InfoItem label={t("common.name")} value={customer.company_name || customer.fullName} />
+        <InfoItem label={t("common.phoneNumber")} value={customer.person_phone} />
+        <InfoItem label={t("common.bin")} value={customer.company_bin} />
         <InfoItem
           label={t("common.contactPerson")}
-          value={customer.contact_person}
+          value={customer.person_fio}
         />
       </Box>
     </Section>
